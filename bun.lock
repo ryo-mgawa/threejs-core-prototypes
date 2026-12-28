@@ -5,6 +5,7 @@
     "": {
       "name": "threejs-core-prototypes",
       "dependencies": {
+        "@fontsource-variable/mona-sans": "6.0.1",
         "@fontsource/fredoka": "6.0.0",
         "three": "0.188.0",
       },
@@ -40,6 +41,8 @@
     "@biomejs/cli-win32-x64": ["@biomejs/cli-win32-x64@2.6.10", "", { "os": "win32", "cpu": "x64" }, "sha512-JxmB7xWbMJxYhuEh/3E3GuVyp0aU1Yzw2RZDF6IstobKAlpXvh3FjBx1F6g66sETvqPuBzE6l2CNGWdptIILPA=="],
 
     "@dimforge/rapier3d-compat": ["@dimforge/rapier3d-compat@0.21.0", "", {}, "sha512-tCl1HPGwOhn5aCQbgqWbOH+Nx/5fnr3IPAnzQuR7zIhC/raqi2yxC6LhvZqjdI2El5hQgY5RDAwDrAjAi2FdPA=="],
+
+    "@fontsource-variable/mona-sans": ["@fontsource-variable/mona-sans@6.0.1", "", {}, "sha512-hYYj+Dg5VX/gN7OEiTF6c8zpXCpZwbE3GyNQmvFQLCklv4TkeqW7G29jyZ1vS9cE8f39Ff1Wt5U4RhCCerQkug=="],
 
     "@fontsource/fredoka": ["@fontsource/fredoka@6.0.0", "", {}, "sha512-OYOtrtNoKMv6pao70YRNjdgwv5Ad4Da8/5sEtrJaaWjmwCd54K88TDGnSx1ilsEYcmA74tqh/ho5+mf4+G8Zeg=="],
 

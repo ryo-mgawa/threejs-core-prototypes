@@ -29,6 +29,7 @@
 - 指の操作をまねている間は撮らない。撮影が画面の大きさを一瞬変え、指が跳んだのと同じになる。
 - 音：音のコードは `BaseAudioContext` を受け取る形にして、`OfflineAudioContext` で書き出して測る。何の音に聞こえるかは `~/.cache/roblox-sound-effects/earshot-*/venv/bin/python -m earshot describe <wav>` に聞かせると分かる。
 - 音と絵のずれ：`AudioBufferSourceNode.prototype.start` を差し替えて鳴る時刻を記録し、`getOutputTimestamp()` で画面の時計に直して比べる。
+- Safari の描画：Mac の `WKWebView` で開き、同じ差し替えで進めて `canvas.toDataURL` で撮る（iPhone の代わりにはならないが、シェーダーが通るかは分かる）。
 - 自動操作用のブラウザは `AudioContext.prototype.sampleRate` を偽の値に差し替えていることがある。`ConvolverNode` が例外を出したら、これを消すか、本物の Chrome で確かめる。
 
 ## 分かっている落とし穴（2026-12）
@@ -36,12 +37,15 @@
 ブラウザ
 - `file://` では、`<script type="module">` と `fetch` が動かない。1 本の普通のスクリプトにまとめる。まとめた形ではファイルの一番外の `await` が使えない。
 - `file://` の相対リンクは、`index.html` まで書かないとフォルダーの中身が出る。
+- 狙う操作でも Pointer Lock は使わない（「← 一覧」が押せなくなる）。マウスは、場所ではなく動いた量を読む。
 - 指の操作は、canvas に `touch-action: none` と `setPointerCapture`。放した合図は `lostpointercapture` だけを見れば、割り込みで途切れた時も拾える。
 
 見た目
 - `transparent` の材質は、`renderOrder` に関係なく不透明の後に描かれる。板と栓の間に波紋を挟む時は、`transparent` にせず `CustomBlending` だけを指定する。
 - 映り込みの強い材質は、輪郭の画素で面の向きが行き過ぎて点々が出る。シェーダーで必ず手前を向かせる。
 - `onBeforeCompile` で足す計算は、`#include <emissivemap_fragment>` の所なら `normal` も `diffuseColor` も使える。
+- `UnrealBloomPass` は、にじみを MSAA の絵へ書き戻すので、描く時間が 2 倍以上になる（M4・360 万画素で 5.1 → 12.0 ms）。にじみは別の絵に作り、最後の 1 回で重ねる（`break-the-glass/src/glow.ts`）。
+- 何かが描かれない時は、シェーダーが通っているかを先に見る。`half` のような GLSL の予約語を変数名に使うと、その物だけが消える。
 - グミは `transmission` で透かすと、下の暗い穴が見えて濁る。光と反対の面を明るくする方が、透けて見える。
 
 音
@@ -49,3 +53,4 @@
 - `WaveShaperNode` は、入る音を -1〜1 で切る。頭を丸める曲線は、手前で音を小さくしてから通す。
 - 主役の音に鈴などの飾りを重ねると、「ポッ」に聞こえにくくなる（判定の点が 3.8 から 3.3 に落ちた）。続けた数は、主役そのものの高さで伝える。
 - iPhone は消音スイッチで音が消える。`navigator.audioSession.type = "playback"` で鳴る。振動させる仕組みは無い。
+- 速い連打の録音は、1 発ずつではなく、連打にした状態で判定して選ぶ（1 発で 1 位だったガラスの録音が、連打では 29 位だった）。鋭い録音だけを並べるとドリルに聞こえ、厚みのある録音を重ねるとガラスに戻る。

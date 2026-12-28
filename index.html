@@ -62,7 +62,7 @@
         flex: 1;
         overflow: hidden;
         padding: clamp(24px, 4.5vh, 48px) clamp(20px, 4vw, 56px);
-        background: linear-gradient(var(--color), color-mix(in oklab, var(--color), #fff 26%));
+        background: linear-gradient(var(--color), var(--foot, color-mix(in oklab, var(--color), #fff 26%)));
         color: #fff;
         text-decoration: none;
       }
@@ -100,6 +100,12 @@
         letter-spacing: -0.02em;
         transform-origin: 0 100%;
         transition: transform 0.45s cubic-bezier(0.3, 2.4, 0.5, 1);
+      }
+
+      /* 動画の明るい所に重なっても読めるように、まわりに地の色を敷く */
+      h2,
+      a p {
+        text-shadow: 0 0 0.2em var(--color), 0 0 0.5em var(--color), 0 0 1em var(--color);
       }
 
       h2 {
@@ -170,6 +176,17 @@
             <span class="feel">スポッ</span>
             <h2>ゴムの穴からスポッと抜く</h2>
             <p>ゆっくり引くと抜ける。急ぐとちぎれる。15 秒で何本？</p>
+            <span class="play">遊ぶ</span>
+          </div>
+        </a>
+      </li>
+      <li>
+        <a href="prototypes/break-the-glass/index.html" style="--color: #3549ba; --foot: #3f54c1 65%, #18215f 77%, #03053a">
+          <video src="prototypes/break-the-glass/preview.mp4" autoplay muted loop playsinline></video>
+          <div>
+            <span class="feel">バリン</span>
+            <h2>30 枚のガラスを撃ち抜く</h2>
+            <p>揃うのは一度だけ。その瞬間に放す。1 発で何枚？</p>
             <span class="play">遊ぶ</span>
           </div>
         </a>
