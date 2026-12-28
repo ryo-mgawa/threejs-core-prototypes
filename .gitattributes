@@ -1,0 +1,2 @@
+# まとめた JS はビルドで作る物なので、差分を出さない
+prototypes/*/game.js linguist-generated -diff

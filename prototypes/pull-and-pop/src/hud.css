@@ -1,0 +1,189 @@
+/* 大きさは --u を 1 単位にして決める。画面の短い方に合わせて縮む */
+:root {
+  --u: min(1vh, 1.62vw);
+  --ink: rgb(43 30 112);
+  --gold: rgb(255 214 92);
+  --soft: rgb(214 208 255);
+  --hot: rgb(255 78 96);
+  --loop-font: "Fredoka", ui-rounded, system-ui, sans-serif;
+  --loop-ink: var(--ink);
+  --loop-note: var(--gold);
+  --loop-button: rgb(48 206 110);
+  --loop-button-edge: rgb(24 142 78);
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: rgb(94 78 214);
+  font-family: var(--loop-font);
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+canvas {
+  position: fixed;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+.loop-title b {
+  font-weight: inherit;
+}
+
+.hud {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  overflow: hidden;
+  color: #fff;
+  font-weight: 700;
+  line-height: 1;
+  text-align: center;
+  pointer-events: none;
+}
+
+.hud p {
+  position: absolute;
+  margin: 0;
+  /* 文字の外側だけに縁を付ける */
+  paint-order: stroke fill;
+  -webkit-text-stroke: 0.15em var(--ink);
+  stroke-linejoin: round;
+}
+
+.hud [hidden] {
+  display: none;
+}
+
+.hud > section {
+  position: absolute;
+  inset: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+}
+
+.center {
+  right: 0;
+  left: 0;
+}
+
+/* 遊んでいる間 */
+.count {
+  top: calc(3.6 * var(--u));
+  font-size: calc(13.5 * var(--u));
+}
+
+.clock {
+  position: absolute;
+  top: calc(20 * var(--u));
+  left: 50%;
+  width: calc(42 * var(--u));
+  height: calc(2.3 * var(--u));
+  margin-left: calc(-21 * var(--u));
+  border-radius: 99px;
+  background: var(--ink);
+  box-shadow: 0 0 0 calc(0.55 * var(--u)) var(--ink);
+}
+
+.clock i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 99px;
+  background: #fff;
+  transform-origin: left;
+}
+
+.hud .seconds {
+  top: 50%;
+  left: calc(100% + 2 * var(--u));
+  font-size: calc(5 * var(--u));
+  transform: translateY(-50%);
+}
+
+.clock.late i {
+  background: var(--hot);
+}
+
+.clock.late .seconds {
+  color: var(--hot);
+}
+
+.hint {
+  bottom: calc(4.5 * var(--u));
+  font-size: min(4.6 * var(--u), 5.7vw);
+  font-weight: 600;
+  animation: breath 1.85s ease-in-out infinite;
+}
+
+@keyframes breath {
+  50% {
+    transform: translateY(calc(-0.7 * var(--u)));
+  }
+}
+
+.banner {
+  top: 34%;
+  font-size: min(14 * var(--u), 15.5vw);
+  white-space: nowrap;
+}
+
+.word {
+  top: 0;
+  left: 0;
+  font-size: calc(6.4 * var(--u));
+  white-space: nowrap;
+}
+
+/* 結果 */
+.result .head {
+  top: calc(5.4 * var(--u));
+  color: var(--soft);
+  font-size: calc(5 * var(--u));
+}
+
+.result .total {
+  top: calc(12 * var(--u));
+  font-size: calc(18 * var(--u));
+}
+
+.result .praise {
+  top: calc(31 * var(--u));
+  color: var(--gold);
+  font-size: calc(7 * var(--u));
+}
+
+.result .foot {
+  bottom: calc(4 * var(--u));
+  display: flex;
+  flex-direction: column;
+  gap: 0.32em;
+  font-size: calc(4.2 * var(--u));
+}
+
+.result .foot p {
+  position: static;
+}
+
+.result .best {
+  font-size: 1.5em;
+}
+
+.result .best.new {
+  color: var(--gold);
+}
+
+.result .snapped {
+  color: var(--soft);
+}
+
+.result .next {
+  min-height: 1em;
+  margin-top: 0.4em;
+}
