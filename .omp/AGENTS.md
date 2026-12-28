@@ -5,6 +5,7 @@
 ## 決まり
 
 - ルートの `index.html` が一覧。どの試作も必ず載せる。
+- リポジトリは公開。`main` に push した物は、そのまま https://ryo-mgawa.github.io/threejs-core-prototypes/ に出る。
 - どの試作も、START 画面 → START → 遊ぶ → 制限時間か決まった回数で終わる → 同じ START 画面、の 1 周を必ず持つ。`shared/loop.ts` の `createLoop` で動かし、終わったら `finish` を呼ぶ。
 - 左上の「← 一覧」は共通の枠が出す。いつでも押せるように、上に何も重ねない。
 - `index.html` をダブルクリック（`file://`）で開いても動くこと。外のサーバーから何も読み込まず、音・書体は JS に埋め込み、まとめた `game.js` もコミットする。
